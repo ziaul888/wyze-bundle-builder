@@ -76,26 +76,26 @@ export function ProductCard({
               Learn More
             </button>
           </p>
+          {product.variants.length > 0 && (
+            <div className="variants" role="group" aria-label={`Colour for ${product.name}`}>
+              {product.variants.map((v) => (
+                <button
+                  key={v}
+                  type="button"
+                  className="variant-btn"
+                  aria-pressed={variantCount(qty, product, v) > 0}
+                  onClick={() => onVariant(product.id, v)}
+                >
+                  <span className="variant-thumb">
+                    <VariantThumb product={product} variant={v} />
+                  </span>
+                  {v}
+                </button>
+              ))}
+            </div>
+          )}
         </div>
       </div>
-      {product.variants.length > 0 && (
-        <div className="variants" role="group" aria-label={`Colour for ${product.name}`}>
-          {product.variants.map((v) => (
-            <button
-              key={v}
-              type="button"
-              className="variant-btn"
-              aria-pressed={variantCount(qty, product, v) > 0}
-              onClick={() => onVariant(product.id, v)}
-            >
-              <span className="variant-thumb">
-                <VariantThumb product={product} variant={v} />
-              </span>
-              {v}
-            </button>
-          ))}
-        </div>
-      )}
       <div className="card-foot">
         <Stepper id={lineKey} label={product.name} qty={selectedCount} onChange={onQty} />
         <PriceBlock

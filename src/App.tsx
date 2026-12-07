@@ -163,7 +163,7 @@ export default function App() {
                             ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
                       }}
                     >
-                      {step.nextLabel} <span aria-hidden="true">&rarr;</span>
+                      {step.nextLabel}
                     </button>
                   </div>
                 </div>
