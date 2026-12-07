@@ -1151,6 +1151,7 @@ a:focus-visible,
      cards land in Figma 1735's 154-172px range. */
   .card {
     padding: 12px;
+    min-height: 154px;
   }
   .variants {
     gap: 4px;
