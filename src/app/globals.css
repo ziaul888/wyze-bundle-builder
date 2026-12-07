@@ -1146,8 +1146,8 @@ a:focus-visible,
     flex: 1;
   }
   .card-media {
-    width: 80px;
-    height: 80px;
+    width: 108px;
+    height: 137px;
     /* Image section centred vertically in the card (user: "image section
        placement center hobe"); the info column still stretches for the
        foot pinning, so only the media is centred. */
