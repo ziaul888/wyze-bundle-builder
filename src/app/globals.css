@@ -1151,7 +1151,7 @@ a:focus-visible,
   /* Card-height pass (2026-12-07): tighten the card stack so the desktop
      cards land in Figma 1735's 154-172px range. */
   .card {
-    padding: 12px;
+    padding: 8px;
     min-height: 154px;
   }
   .variants {
@@ -1168,10 +1168,10 @@ a:focus-visible,
   }
   .card-title {
     font-size: 18px;
-    margin-bottom: 2px;
+    margin-bottom: 0;
   }
   .card-desc {
-    line-height: 1.35;
+    line-height: 1.3;
   }
   .card-foot {
     padding-top: 0;
