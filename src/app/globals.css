@@ -796,6 +796,11 @@ a:focus-visible,
   height: 120px;
   display: block;
 }
+/* The guarantee caption inside the seal shows only on desktop
+   (Frame 1735); below desktop the caption sits below the seal. */
+.rosette-caption {
+  display: none;
+}
 .guarantee-badge strong {
   display: block;
   font-size: 15px;
@@ -1064,17 +1069,19 @@ a:focus-visible,
     border-top: 0;
     border-bottom: 1px solid var(--divider-dark);
   }
+  /* Frame 1735 (re-checked 2026-12-07): the WHOLE open step — header,
+     cards and Next-button area — sits on one pale-blue background; the
+     header is the same pale blue as the body, separated only by a
+     light hairline. */
   .step.is-open {
-    background: transparent;
+    background: var(--panel);
     border-radius: 0;
     padding: 0 18px 18px;
     border-bottom: 1px solid var(--divider-dark);
   }
-  /* Only the open step's header sits on the pale-blue strip, with a
-     hairline divider under it. */
   .step.is-open .step-head {
     background: var(--panel);
-    border-bottom: 1px solid var(--divider-dark);
+    border-bottom: 1px solid var(--line);
   }
   /* Frame 1735: 2-up card grid, with a lone odd card centred below. */
   .card-grid,
@@ -1085,6 +1092,14 @@ a:focus-visible,
     grid-column: 1 / -1;
     justify-self: center;
     width: calc((100% - 18px) / 2);
+  }
+  /* Frame 1735 (re-checked 2026-12-07): unselected cards have no
+     visible border on the pale-blue open-step body (white card on pale
+     blue); selected cards keep the 2px purple border — the
+     .card.is-selected rule still wins on specificity. */
+  .card {
+    border-color: transparent;
+    box-shadow: none;
   }
   /* Frame 1735: horizontal card — photo left, title/description right. */
   .card-top {
@@ -1107,17 +1122,24 @@ a:focus-visible,
     font-size: 18px;
     margin-right: 0;
   }
+  /* Frame 1735 (re-checked 2026-12-07): card steppers are ~20-22px
+     squares, not 28px. Review-panel steppers stay 28px — their own
+     .stepper.small rule wins on specificity. */
   .stepper button {
-    width: 28px;
-    height: 28px;
-    min-height: 28px;
+    width: 22px;
+    height: 22px;
+    min-height: 22px;
   }
   .stepper .qty {
-    font-size: 18px;
+    font-size: 15px;
   }
+  /* Frame 1735 (re-checked 2026-12-07): Next is ~240px wide x ~38px
+     tall on Step 1; longer labels grow the button (Figma shows no
+     Steps 2-3 button to compare). */
   .next-btn {
-    min-height: 44px;
+    min-height: 38px;
     min-width: 240px;
+    padding: 10px 12px;
   }
   /* Frame 1735: the review panel is a single column, and the 30-day
      returns text block is 1736-only, so it is hidden here. */
@@ -1138,6 +1160,20 @@ a:focus-visible,
     width: 72px;
     height: 72px;
   }
+  /* Frame 1735 (re-checked 2026-12-07): the guarantee text lives
+     INSIDE the seal; the separate caption below it is the 1736
+     treatment, so it is visually hidden here (kept for screen readers). */
+  .rosette-caption {
+    display: block;
+  }
+  .guarantee-badge strong {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
   .line-name {
     font-size: 16px;
   }
@@ -1146,6 +1182,19 @@ a:focus-visible,
   }
   .line-actual {
     font-size: 17px;
+  }
+  /* Frame 1735 (re-checked 2026-12-07): review line prices are
+     STACKED — strike above current, right-aligned (not inline).
+     Shipping keeps its own row (untouched). */
+  .line-price {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+  }
+  .line-price .line-compare,
+  .line-price .line-actual {
+    display: block;
+    margin-right: 0;
   }
   .total-compare {
     font-size: 26px;

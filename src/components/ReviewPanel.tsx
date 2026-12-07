@@ -180,6 +180,42 @@ export function ReviewPanel({
                     >
                       100%
                     </text>
+                    <text
+                      x="32"
+                      y="32"
+                      textAnchor="middle"
+                      fontSize="5"
+                      fontWeight="700"
+                      fill="#fff"
+                      fontFamily="Inter,sans-serif"
+                      className="rosette-caption"
+                    >
+                      Wyze
+                    </text>
+                    <text
+                      x="32"
+                      y="37"
+                      textAnchor="middle"
+                      fontSize="5"
+                      fontWeight="700"
+                      fill="#fff"
+                      fontFamily="Inter,sans-serif"
+                      className="rosette-caption"
+                    >
+                      satisfaction
+                    </text>
+                    <text
+                      x="32"
+                      y="42"
+                      textAnchor="middle"
+                      fontSize="5"
+                      fontWeight="700"
+                      fill="#fff"
+                      fontFamily="Inter,sans-serif"
+                      className="rosette-caption"
+                    >
+                      guarantee
+                    </text>
                   </svg>
                 </span>
                 <strong>Wyze satisfaction guarantee</strong>
