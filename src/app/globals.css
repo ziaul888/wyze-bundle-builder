@@ -1135,11 +1135,13 @@ a:focus-visible,
   }
   /* Frame 1735 (re-checked 2026-12-07): Next is ~240px wide x ~38px
      tall on Step 1; longer labels grow the button (Figma shows no
-     Steps 2-3 button to compare). */
+     Steps 2-3 button to compare). line-height 1 keeps the 16px label
+     from inflating the button past 38px (body line-height is 1.45). */
   .next-btn {
     min-height: 38px;
     min-width: 240px;
     padding: 10px 12px;
+    line-height: 1;
   }
   /* Frame 1735: the review panel is a single column, and the 30-day
      returns text block is 1736-only, so it is hidden here. */
