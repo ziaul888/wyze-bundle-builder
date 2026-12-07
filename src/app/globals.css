@@ -1144,8 +1144,11 @@ a:focus-visible,
     gap: 14px;
   }
   .card-media {
-    width: 100px;
-    height: 100px;
+    width: 80px;
+    height: 80px;
+  }
+  .variants {
+    gap: 6px;
   }
   .card-title {
     font-size: 18px;
