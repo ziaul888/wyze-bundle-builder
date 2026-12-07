@@ -1142,6 +1142,7 @@ a:focus-visible,
     flex-direction: row;
     align-items: stretch;
     gap: 14px;
+    flex: 1;
   }
   .card-media {
     width: 80px;
