@@ -63,9 +63,9 @@ export function ProductCard({
   const lineKey = qtyKey(product.id, selectedVariant)
   return (
     <article className={`card${hasQty ? ' is-selected' : ''}`}>
-      {product.badge && <span className="badge">{product.badge}</span>}
       <div className="card-top">
         <div className="card-media">
+          {product.badge && <span className="badge">{product.badge}</span>}
           <ProductPhoto product={product} variant={variant} />
         </div>
         <div className="card-info">
