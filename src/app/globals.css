@@ -1147,11 +1147,32 @@ a:focus-visible,
     width: 80px;
     height: 80px;
   }
+  /* Card-height pass (2026-12-07): tighten the card stack so the desktop
+     cards land in Figma 1735's 154-172px range. */
+  .card {
+    padding: 12px;
+  }
   .variants {
-    gap: 6px;
+    gap: 4px;
+    margin: 0;
+  }
+  .variant-btn {
+    font-size: 12px;
+    padding: 2px 6px 2px 3px;
+    gap: 4px;
+  }
+  .variant-thumb {
+    width: 20px;
   }
   .card-title {
     font-size: 18px;
+    margin-bottom: 2px;
+  }
+  .card-desc {
+    line-height: 1.35;
+  }
+  .card-foot {
+    padding-top: 0;
   }
   /* Frame 1735: prices STACKED at the bottom-right — red strike above,
      current price below. */
