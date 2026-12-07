@@ -1154,6 +1154,12 @@ a:focus-visible,
     padding: 8px;
     min-height: 154px;
   }
+  /* Selected cards carry a 2px purple border (vs 1px unselected), which
+     adds 2px to the outer height; 1px less padding keeps their outer
+     height at Figma's 159px. */
+  .card.is-selected {
+    padding: 7px;
+  }
   .variants {
     gap: 4px;
     margin: 0;
