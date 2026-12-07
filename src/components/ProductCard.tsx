@@ -83,7 +83,10 @@ export function ProductCard({
                   key={v}
                   type="button"
                   className="variant-btn"
-                  aria-pressed={variantCount(qty, product, v) > 0}
+                  aria-pressed={
+                    variantCount(qty, product, v) > 0 ||
+                    (productTotal(qty, product) === 0 && v === variant)
+                  }
                   onClick={() => onVariant(product.id, v)}
                 >
                   <span className="variant-thumb">
@@ -94,15 +97,15 @@ export function ProductCard({
               ))}
             </div>
           )}
+          <div className="card-foot">
+            <Stepper id={lineKey} label={product.name} qty={selectedCount} onChange={onQty} />
+            <PriceBlock
+              price={product.price}
+              compare={product.compare}
+              priceNote={product.priceNote}
+            />
+          </div>
         </div>
-      </div>
-      <div className="card-foot">
-        <Stepper id={lineKey} label={product.name} qty={selectedCount} onChange={onQty} />
-        <PriceBlock
-          price={product.price}
-          compare={product.compare}
-          priceNote={product.priceNote}
-        />
       </div>
     </article>
   )

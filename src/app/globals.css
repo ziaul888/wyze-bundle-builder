@@ -301,6 +301,8 @@ a:focus-visible,
   flex: 1;
   min-width: 0;
   padding-top: 2px;
+  display: flex;
+  flex-direction: column;
 }
 .card-title {
   font-size: 20px;
@@ -1133,10 +1135,12 @@ a:focus-visible,
     border-color: transparent;
     box-shadow: none;
   }
-  /* Frame 1735: horizontal card — photo left, title/description right. */
+  /* Frame 1735: horizontal card — photo left, title/description right.
+     The info column stretches so the stepper+price row (now inside it,
+     under the variant pills) sits at the card's bottom. */
   .card-top {
     flex-direction: row;
-    align-items: flex-start;
+    align-items: stretch;
     gap: 14px;
   }
   .card-media {
