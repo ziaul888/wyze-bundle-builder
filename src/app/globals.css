@@ -1225,8 +1225,8 @@ a:focus-visible,
   }
   .rosette,
   .rosette svg {
-    width: 76px;
-    height: 76px;
+    width: 101px;
+    height: 101px;
   }
   /* Frame 1735 (re-checked 2026-12-07): the guarantee text lives
      INSIDE the seal; the separate caption below it is the 1736
@@ -1320,10 +1320,10 @@ a:focus-visible,
   .total-actual {
     font-size: 26px;
   }
-  /* Frame 1735 (full audit): savings ~14px medium (one line), and the
-     checkout is 350x47px, 16px text, on the darker Figma purple. */
+  /* Frame 1735 (full audit): savings ~13px medium so it stays on one
+     line in the 400px review column (14px wrapped to two lines). */
   .savings {
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 500;
   }
   .checkout-btn {
@@ -1333,10 +1333,12 @@ a:focus-visible,
     background: #4e2fd2;
     box-shadow: none;
   }
-  /* Frame 1735 (full audit): finance pill ~113x20px, ~11px text. */
+  /* Frame 1735 (full audit): finance pill ~113x20px, ~11px text
+     (tighter padding + line-height 1.2 — 8px side padding made it 123px). */
   .finance-pill {
     font-size: 11px;
-    padding: 3px 8px;
+    padding: 3px;
+    line-height: 1.2;
   }
 }
 
