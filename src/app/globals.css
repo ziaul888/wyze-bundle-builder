@@ -407,6 +407,11 @@ a:focus-visible,
   font-weight: 600;
   color: var(--ink);
 }
+/* Item card: the price after discount is grey (user). Scoped to .card so
+   the plan card and Learn More modal keep the dark price. */
+.card .price-actual:not(.free) {
+  color: var(--muted);
+}
 .price-actual.free {
   color: var(--purple);
 }
