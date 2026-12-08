@@ -1,1 +1,247 @@
-{"defaultPlanId":"unlimited","defaultQty":{"cam-pan-v3::White":2,"cam-v4::White":1,"sd-256":2,"sense-hub":1,"sense-motion":2},"plans":[{"compare":12.99,"desc":"Unlimited cameras, 30-day cloud storage and smart detections.","id":"unlimited","more":"Cam Unlimited covers every camera in your home with rolling 30-day cloud storage, person, pet, vehicle and package detection, and smart alerts — all for one flat monthly price.","name":"Cam Unlimited","price":9.99,"tag":"Most popular"},{"compare":null,"desc":"14-day cloud storage and person detection for one camera.","id":"plus","inferred":true,"more":"Cam Plus adds 14-day cloud event storage and person detection to a single camera, so you get smarter alerts on the camera that matters most.","name":"Cam Plus","price":3.99,"tag":""},{"compare":null,"desc":"Local recording only, no cloud storage.","id":"none","inferred":true,"more":"With no plan, your cameras record locally to a microSD card (sold separately). You can add a cloud plan any time from the Wyze app.","name":"No plan","price":0,"tag":""}],"products":[{"badge":"Save 22%","compare":35.98,"desc":"The clearest Wyze Cam ever made.","group":"Cameras","id":"cam-v4","more":"Wyze Cam v4 delivers crisp 2.5K video with colour night vision and a built-in spotlight, indoors or out. Check in live, get motion alerts, and talk through the camera from the Wyze app.","name":"Wyze Cam v4","price":27.98,"priceNote":"","step":1,"type":"camv4","variants":["White","Grey","Black"]},{"badge":"Save 12%","compare":39.98,"desc":"360° pan and 180° tilt security camera.","group":"Cameras","id":"cam-pan-v3","more":"Wyze Cam Pan v3 pans a full 360° and tilts 180°, automatically tracking motion across a whole room or yard. Set waypoints in the app and the camera patrols them for you.","name":"Wyze Cam Pan v3","price":34.98,"priceNote":"","step":1,"type":"pan","variants":["White","Black"]},{"badge":"Save 22%","compare":89.98,"desc":"2K floodlight camera with a 160° wide-angle view.","group":"Cameras","id":"cam-floodlight-v2","more":"A 2K camera paired with bright, motion-activated floodlights and a 160° wide-angle view. Ideal over a garage or driveway, with colour night vision and a built-in siren.","name":"Wyze Cam Floodlight v2","price":69.98,"priceNote":"","step":1,"type":"flood","variants":["White","Black"]},{"badge":"","compare":null,"desc":"Two cameras. Two views. Double the porch protection.","group":"Cameras","id":"duo-doorbell","more":"Two cameras in one doorbell: one watches faces at the door while the second looks straight down at packages on the step, so nothing on your porch goes unseen.","name":"Wyze Duo Cam Doorbell","price":69.98,"priceNote":"","step":1,"type":"doorbell","variants":[]},{"badge":"","compare":null,"desc":"Protect anywhere in 2.5K HDR. No outlet needed.","group":"Cameras","id":"battery-cam-pro","more":"A wire-free 2.5K HDR camera with a removable, rechargeable battery — mount it anywhere in minutes. Add the Wyze Solar Panel and you may never need to recharge it by hand.","name":"Wyze Battery Cam Pro","price":89.98,"priceNote":"","step":1,"type":"battery","variants":["White","Black"]},{"badge":"","compare":null,"desc":"Motion alerts for any room.","group":"Sensors","id":"sense-motion","inferred":true,"more":"A small, battery-powered PIR motion sensor that sends an alert the moment it detects movement, and can trigger cameras, lights and automations in the Wyze app.","name":"Wyze Sense Motion Sensor","price":29.99,"priceNote":"each","step":3,"type":"motion","variants":[]},{"badge":"","compare":29.92,"desc":"Connects your sensors to the system.","group":"Sensors","id":"sense-hub","inferred":true,"more":"The hub is the bridge between your Sense sensors and your Wi-Fi network, with a built-in chime and backup battery. One hub supports sensors throughout your home.","name":"Wyze Sense Hub (Required)","price":0,"priceNote":"","step":3,"type":"hub","variants":[]},{"badge":"","compare":null,"desc":"Door and window open/close alerts.","group":"Sensors","id":"sense-entry","inferred":true,"more":"Stick one half on a door or window and the other on the frame. You get an instant alert whenever it opens or closes, plus a history of entries in the app.","name":"Wyze Sense Entry Sensor","price":19.99,"priceNote":"each","step":3,"type":"entry","variants":[]},{"badge":"","compare":null,"desc":"Continuous local recording.","group":"Accessories","id":"sd-256","inferred":true,"more":"256GB of local storage for continuous recording and time-lapses on a single camera — no subscription needed. Formatted and ready for Wyze cameras.","name":"Wyze MicroSD Card (256GB)","price":20.98,"priceNote":"each","step":4,"type":"sd","variants":[]},{"badge":"","compare":null,"desc":"Continuous local recording.","group":"Accessories","id":"sd-128","inferred":true,"more":"128GB of local storage for continuous recording and time-lapses on a single camera — no subscription needed. Formatted and ready for Wyze cameras.","name":"Wyze MicroSD Card (128GB)","price":13.99,"priceNote":"each","step":4,"type":"sd","variants":[]},{"badge":"","compare":null,"desc":"Keep Battery Cam Pro charged with sunlight.","group":"Accessories","id":"solar-panel","inferred":true,"more":"A weather-resistant solar panel that trickle-charges your Wyze Battery Cam Pro through the day, so the battery stays topped up without a trip up the ladder.","name":"Wyze Solar Panel","price":29.98,"priceNote":"each","step":4,"type":"solar","variants":[]}],"shippingCompare":5.99,"steps":[{"icon":"camera","n":1,"nextLabel":"Next: Choose your plan","nextStep":2,"title":"Choose your cameras"},{"icon":"shield","n":2,"nextLabel":"Next: Choose your sensors","nextStep":3,"title":"Choose your plan"},{"icon":"sensor","n":3,"nextLabel":"Next: Add extra protection","nextStep":4,"title":"Choose your sensors"},{"icon":"grid","n":4,"nextLabel":"Review your system","nextStep":0,"title":"Add extra protection"}]}
+{
+  "defaultPlanId": "unlimited",
+  "defaultQty": {
+    "cam-pan-v3::White": 2,
+    "cam-v4::White": 1,
+    "sd-256": 2,
+    "sense-hub": 1,
+    "sense-motion": 2
+  },
+  "plans": [
+    {
+      "compare": 12.99,
+      "desc": "Unlimited cameras, 30-day cloud storage and smart detections.",
+      "id": "unlimited",
+      "more": "Cam Unlimited covers every camera in your home with rolling 30-day cloud storage, person, pet, vehicle and package detection, and smart alerts \u2014 all for one flat monthly price.",
+      "name": "Cam Unlimited",
+      "price": 9.99,
+      "tag": "Most popular"
+    },
+    {
+      "compare": null,
+      "desc": "14-day cloud storage and person detection for one camera.",
+      "id": "plus",
+      "inferred": true,
+      "more": "Cam Plus adds 14-day cloud event storage and person detection to a single camera, so you get smarter alerts on the camera that matters most.",
+      "name": "Cam Plus",
+      "price": 3.99,
+      "tag": ""
+    },
+    {
+      "compare": null,
+      "desc": "Local recording only, no cloud storage.",
+      "id": "none",
+      "inferred": true,
+      "more": "With no plan, your cameras record locally to a microSD card (sold separately). You can add a cloud plan any time from the Wyze app.",
+      "name": "No plan",
+      "price": 0,
+      "tag": ""
+    }
+  ],
+  "products": [
+    {
+      "badge": "Save 22%",
+      "compare": 35.98,
+      "desc": "The clearest Wyze Cam ever made.",
+      "group": "Cameras",
+      "id": "cam-v4",
+      "more": "Wyze Cam v4 delivers crisp 2.5K video with colour night vision and a built-in spotlight, indoors or out. Check in live, get motion alerts, and talk through the camera from the Wyze app.",
+      "name": "Wyze Cam v4",
+      "price": 27.98,
+      "priceNote": "",
+      "step": 1,
+      "type": "camv4",
+      "variants": [
+        "White",
+        "Grey",
+        "Black"
+      ]
+    },
+    {
+      "badge": "Save 12%",
+      "compare": 39.98,
+      "desc": "360\u00b0 pan and 180\u00b0 tilt security camera.",
+      "group": "Cameras",
+      "id": "cam-pan-v3",
+      "more": "Wyze Cam Pan v3 pans a full 360\u00b0 and tilts 180\u00b0, automatically tracking motion across a whole room or yard. Set waypoints in the app and the camera patrols them for you.",
+      "name": "Wyze Cam Pan v3",
+      "price": 34.98,
+      "priceNote": "",
+      "step": 1,
+      "type": "pan",
+      "variants": [
+        "White",
+        "Black"
+      ]
+    },
+    {
+      "badge": "Save 22%",
+      "compare": 89.98,
+      "desc": "2K floodlight camera with a 160\u00b0 wide-angle view.",
+      "group": "Cameras",
+      "id": "cam-floodlight-v2",
+      "more": "A 2K camera paired with bright, motion-activated floodlights and a 160\u00b0 wide-angle view. Ideal over a garage or driveway, with colour night vision and a built-in siren.",
+      "name": "Wyze Cam Floodlight v2",
+      "price": 69.98,
+      "priceNote": "",
+      "step": 1,
+      "type": "flood",
+      "variants": [
+        "White",
+        "Black"
+      ]
+    },
+    {
+      "badge": "",
+      "compare": null,
+      "desc": "Two cameras. Two views. Double the porch protection.",
+      "group": "Cameras",
+      "id": "duo-doorbell",
+      "more": "Two cameras in one doorbell: one watches faces at the door while the second looks straight down at packages on the step, so nothing on your porch goes unseen.",
+      "name": "Wyze Duo Cam Doorbell",
+      "price": 69.98,
+      "priceNote": "",
+      "step": 1,
+      "type": "doorbell",
+      "variants": []
+    },
+    {
+      "badge": "",
+      "compare": null,
+      "desc": "Protect anywhere in 2.5K HDR. No outlet needed.",
+      "group": "Cameras",
+      "id": "battery-cam-pro",
+      "more": "A wire-free 2.5K HDR camera with a removable, rechargeable battery \u2014 mount it anywhere in minutes. Add the Wyze Solar Panel and you may never need to recharge it by hand.",
+      "name": "Wyze Battery Cam Pro",
+      "price": 89.98,
+      "priceNote": "",
+      "step": 1,
+      "type": "battery",
+      "variants": [
+        "White",
+        "Black"
+      ]
+    },
+    {
+      "badge": "",
+      "compare": null,
+      "desc": "Motion alerts for any room.",
+      "group": "Sensors",
+      "id": "sense-motion",
+      "inferred": true,
+      "more": "A small, battery-powered PIR motion sensor that sends an alert the moment it detects movement, and can trigger cameras, lights and automations in the Wyze app.",
+      "name": "Wyze Sense Motion Sensor",
+      "price": 29.99,
+      "priceNote": "each",
+      "step": 3,
+      "type": "motion",
+      "variants": []
+    },
+    {
+      "badge": "",
+      "compare": 29.92,
+      "desc": "Connects your sensors to the system.",
+      "group": "Sensors",
+      "id": "sense-hub",
+      "inferred": true,
+      "more": "The hub is the bridge between your Sense sensors and your Wi-Fi network, with a built-in chime and backup battery. One hub supports sensors throughout your home.",
+      "name": "Wyze Sense Hub (Required)",
+      "price": 0,
+      "priceNote": "",
+      "step": 3,
+      "type": "hub",
+      "variants": []
+    },
+    {
+      "badge": "",
+      "compare": null,
+      "desc": "Door and window open/close alerts.",
+      "group": "Sensors",
+      "id": "sense-entry",
+      "inferred": true,
+      "more": "Stick one half on a door or window and the other on the frame. You get an instant alert whenever it opens or closes, plus a history of entries in the app.",
+      "name": "Wyze Sense Entry Sensor",
+      "price": 19.99,
+      "priceNote": "each",
+      "step": 3,
+      "type": "entry",
+      "variants": []
+    },
+    {
+      "badge": "",
+      "compare": null,
+      "desc": "Continuous local recording.",
+      "group": "Accessories",
+      "id": "sd-256",
+      "inferred": true,
+      "more": "256GB of local storage for continuous recording and time-lapses on a single camera \u2014 no subscription needed. Formatted and ready for Wyze cameras.",
+      "name": "Wyze MicroSD Card (256GB)",
+      "price": 20.98,
+      "priceNote": "each",
+      "step": 4,
+      "type": "sd",
+      "variants": []
+    },
+    {
+      "badge": "",
+      "compare": null,
+      "desc": "Continuous local recording.",
+      "group": "Accessories",
+      "id": "sd-128",
+      "inferred": true,
+      "more": "128GB of local storage for continuous recording and time-lapses on a single camera \u2014 no subscription needed. Formatted and ready for Wyze cameras.",
+      "name": "Wyze MicroSD Card (128GB)",
+      "price": 13.99,
+      "priceNote": "each",
+      "step": 4,
+      "type": "sd",
+      "variants": []
+    },
+    {
+      "badge": "",
+      "compare": null,
+      "desc": "Keep Battery Cam Pro charged with sunlight.",
+      "group": "Accessories",
+      "id": "solar-panel",
+      "inferred": true,
+      "more": "A weather-resistant solar panel that trickle-charges your Wyze Battery Cam Pro through the day, so the battery stays topped up without a trip up the ladder.",
+      "name": "Wyze Solar Panel",
+      "price": 29.98,
+      "priceNote": "each",
+      "step": 4,
+      "type": "solar",
+      "variants": []
+    }
+  ],
+  "shippingCompare": 5.99,
+  "steps": [
+    {
+      "icon": "camera",
+      "n": 1,
+      "nextLabel": "Next: Choose your plan",
+      "nextStep": 2,
+      "title": "Choose your cameras"
+    },
+    {
+      "icon": "shield",
+      "n": 2,
+      "nextLabel": "Next: Choose your sensors",
+      "nextStep": 3,
+      "title": "Choose your plan"
+    },
+    {
+      "icon": "sensor",
+      "n": 3,
+      "nextLabel": "Next: Add extra protection",
+      "nextStep": 4,
+      "title": "Choose your sensors"
+    },
+    {
+      "icon": "grid",
+      "n": 4,
+      "nextLabel": "Review your system",
+      "nextStep": 0,
+      "title": "Add extra protection"
+    }
+  ]
+}

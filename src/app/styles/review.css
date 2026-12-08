@@ -1,0 +1,343 @@
+/* Review panel ("Your security system"): line items, totals, savings,
+   checkout, and the guarantee / rosette block. */
+/* ---------- Review panel ---------- */
+.review {
+  background: var(--panel);
+  border-radius: 16px;
+  padding: 26px 24px 24px;
+  box-shadow: var(--shadow);
+}
+/* Frame 1736: the review panel is two columns inside — line items on
+   the left (~56%), guarantee + totals + checkout on the right. */
+.review-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 40px;
+  align-items: start;
+}
+.review-kicker {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  color: var(--muted);
+  text-transform: uppercase;
+  margin: 0 0 6px;
+}
+.review-title {
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: -0.015em;
+  margin: 0 0 6px;
+  line-height: 1.15;
+}
+.review-sub {
+  font-size: 15px;
+  color: var(--muted);
+  margin: 0 0 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #ced6de;
+  line-height: 1.55;
+}
+.group-title {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  color: var(--muted);
+  text-transform: uppercase;
+  margin: 18px 0 8px;
+}
+.group-title:first-of-type {
+  margin-top: 16px;
+}
+.line-item {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 9px 0;
+  border-bottom: 1px solid #ced6de;
+}
+.line-item:last-child {
+  border-bottom: 0;
+}
+.line-thumb {
+  width: 52px;
+  height: 52px;
+  flex: none;
+  border-radius: 10px;
+  background: #fff;
+  border: 1px solid var(--line-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.line-thumb svg {
+  width: 44px;
+  height: 34px;
+  display: block;
+}
+.line-thumb.shield-thumb {
+  background: var(--purple-soft);
+  border-color: #ddd0ff;
+}
+.line-name {
+  flex: 1;
+  min-width: 0;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ink-2);
+}
+.line-name.plan-line {
+  font-size: 20px;
+}
+.line-plan-unlimited {
+  color: var(--purple);
+  font-weight: 800;
+}
+.line-variant {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+  margin-top: 1px;
+}
+.line-price {
+  text-align: right;
+  flex: none;
+  line-height: 1.2;
+  min-width: 76px;
+}
+/* Frame 1736: panel prices are INLINE — grey strikethrough compare,
+   then the violet-purple current price beside it. */
+.line-compare {
+  display: inline;
+  font-size: 17px;
+  color: var(--muted);
+  text-decoration: line-through;
+  font-weight: 500;
+  margin-right: 6px;
+}
+.line-actual {
+  display: inline;
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--purple);
+}
+
+.shipping-row {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 13px 0 4px;
+  margin-top: 6px;
+  border-top: 1px solid var(--line);
+}
+.ship-icon {
+  width: 38px;
+  height: 38px;
+  flex: none;
+  border-radius: 10px;
+  background: #fff;
+  border: 1px solid var(--line-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--green);
+}
+.ship-icon svg {
+  width: 22px;
+  height: 22px;
+}
+.ship-name {
+  flex: 1;
+  font-size: 16px;
+  font-weight: 700;
+}
+.ship-price {
+  text-align: right;
+  line-height: 1.2;
+}
+.ship-price .line-compare {
+  font-size: 15px;
+}
+.ship-free {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--purple);
+}
+
+/* Guarantee block (Figma Frame 1736, right column): a large rosette
+   badge with its caption below it, and the "30-day hassle-free returns"
+   text block to its right. */
+.guarantee {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  margin-top: 2px;
+}
+.guarantee-badge {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: center;
+  text-align: center;
+  flex: none;
+  width: 140px;
+}
+.rosette {
+  width: 120px;
+  height: 120px;
+  flex: none;
+  color: var(--purple);
+}
+.rosette svg {
+  width: 120px;
+  height: 120px;
+  display: block;
+}
+/* The guarantee caption inside the seal shows only on desktop
+   (Frame 1735); below desktop the caption sits below the seal. */
+.rosette-caption {
+  display: none;
+}
+.guarantee-badge strong {
+  display: block;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+.returns-block {
+  flex: 1;
+  min-width: 0;
+}
+.returns-block strong {
+  display: block;
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.3;
+}
+.returns-block span {
+  display: block;
+  font-size: 15px;
+  color: var(--muted);
+  line-height: 1.45;
+  margin-top: 4px;
+}
+
+.finance-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 16px;
+}
+.finance-pill {
+  background: var(--purple);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  border-radius: 6px;
+  padding: 5px 11px;
+}
+.total-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: 14px;
+  margin-top: 8px;
+}
+.total-nums {
+  text-align: right;
+  line-height: 1.1;
+}
+.total-compare {
+  font-size: 24px;
+  color: var(--muted);
+  text-decoration: line-through;
+  font-weight: 600;
+  margin-right: 10px;
+}
+.total-actual {
+  font-size: 32px;
+  font-weight: 900;
+  color: var(--purple);
+  letter-spacing: -0.02em;
+}
+.savings {
+  margin-top: 10px;
+  text-align: center;
+  color: var(--green);
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1.45;
+}
+.checkout-btn {
+  width: 100%;
+  min-height: 55px;
+  margin-top: 14px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--purple);
+  color: #fff;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  box-shadow: 0 8px 18px rgba(91, 52, 242, 0.28);
+}
+.checkout-btn:hover {
+  background: var(--purple-dark);
+}
+.save-link {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  background: none;
+  border: 0;
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-size: 15px;
+  font-weight: 600;
+  min-height: 40px;
+  align-items: center;
+  padding: 8px;
+}
+.confirm-msg {
+  margin-top: 12px;
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.5;
+  display: none;
+  gap: 9px;
+  align-items: flex-start;
+}
+.confirm-msg.show {
+  display: flex;
+}
+.confirm-msg.checkout {
+  background: var(--green-soft);
+  color: #05603a;
+  border: 1px solid #a6f4c5;
+}
+.confirm-msg.saved {
+  background: var(--purple-soft);
+  color: var(--purple-dark);
+  border: 1px solid #d9ceff;
+}
+.confirm-msg.error {
+  background: #fef2f2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+}
+.confirm-msg svg {
+  width: 19px;
+  height: 19px;
+  flex: none;
+  margin-top: 1px;
+}

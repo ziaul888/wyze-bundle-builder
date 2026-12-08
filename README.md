@@ -89,13 +89,19 @@ wyze-bundle-builder/
 ├── docs/figma-notes.md     # full Figma measurements & inconsistencies
 ├── public/products/        # real product photos
 └── src/
-    ├── app/                # layout, page, globals.css
+    ├── app/
+    │   ├── layout.tsx      # root layout
+    │   ├── page.tsx        # renders App
+    │   ├── globals.css     # style entry point — imports styles/ in cascade order
+    │   └── styles/         # one file per area (base, cards, review,
+    │                       # modal, desktop, responsive)
     ├── App.tsx             # builder state, accordion, modal wiring
     ├── data.json           # catalogue: products, plans, steps, defaults
     ├── data.ts             # types + per-variant quantity helpers
     ├── lib/totals.ts       # live-totals calculation
     ├── lib/storage.ts      # localStorage save / load
-    └── components/         # cards, stepper, review panel, modal
+    └── components/         # ProductCard, PlanCard, Stepper, ReviewPanel,
+                            # LearnMoreModal, Illustration
 ```
 
 ## Verification

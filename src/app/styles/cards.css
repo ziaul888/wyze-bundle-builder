@@ -1,0 +1,364 @@
+/* Product cards (Step 1 cameras + accessories) and plan cards (Step 2).
+   Includes variants, prices, steppers, and the Next button. */
+/* ---------- Product cards ---------- */
+.card {
+  position: relative;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: var(--shadow);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.card.is-selected {
+  border-width: 2px;
+  border-color: var(--purple);
+  box-shadow: none;
+}
+.badge {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  z-index: 2;
+  background: var(--purple);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  padding: 5px 9px;
+  border-radius: 999px;
+  line-height: 1;
+}
+/* Frame 1736: vertical card — product image on top, centred, then
+   title, description, variants, then stepper + price at the bottom. */
+.card-top {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: stretch;
+}
+.card-media {
+  width: 100%;
+  height: 120px;
+  flex: none;
+  position: relative;
+  border-radius: 12px;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.card-media svg {
+  width: 96px;
+  height: 72px;
+  display: block;
+}
+.card-media img,
+.line-thumb img,
+.modal-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+.card-media img {
+  padding: 4px;
+}
+.line-thumb img {
+  padding: 2px;
+}
+.modal-media img {
+  padding: 6px;
+}
+.card-info {
+  flex: 1;
+  min-width: 0;
+  padding-top: 2px;
+  display: flex;
+  flex-direction: column;
+}
+.card-title {
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.25;
+  margin: 0 0 5px;
+  color: var(--ink);
+}
+.card-desc {
+  font-size: 14px;
+  color: var(--muted);
+  margin: 0;
+  line-height: 1.45;
+}
+.learn-more {
+  color: var(--blue-link);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  font-weight: 600;
+  background: none;
+  border: 0;
+  padding: 2px 1px;
+  min-height: 32px;
+  display: inline-flex;
+  align-items: center;
+  font-size: 14px;
+}
+/* Variant options, matched to Figma Frame 1736 (200% zoom): a small
+   rounded rectangle (~25px high, ~6px corners) with a product thumbnail
+   in that colour + the colour name — not a full pill, no coloured dot.
+   Selected = pale mint fill + thin muted-teal border; unselected = white
+   fill + thin light-grey border. The mint/teal hexes are visual
+   approximations — Figma Dev Mode was not available to read exact values.
+   The selected look only shows while the card's quantity is above 0,
+   as in Figma (qty-0 cards show no selection). */
+.variants {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin: 2px 0;
+}
+.variant-btn {
+  min-height: 25px;
+  padding: 2px 8px 2px 3px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.variant-thumb {
+  width: 22px;
+  height: 18px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.variant-thumb img,
+.variant-thumb svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.variant-btn[aria-pressed="true"] {
+  border-color: #7fbda6;
+  background: #e9f8f1;
+  box-shadow: none;
+}
+.card-foot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 2px;
+}
+.price-block {
+  text-align: right;
+  line-height: 1.15;
+}
+/* Frame 1736: prices sit INLINE on one line — red strikethrough
+   compare first, then the current price (both ~20px). */
+.price-compare {
+  display: inline;
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--red);
+  text-decoration: line-through;
+  margin-right: 5px;
+}
+.price-actual {
+  display: inline;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--ink);
+}
+/* Item card: the price after discount is grey (user). Scoped to .card so
+   the plan card and Learn More modal keep the dark price. */
+.card .price-actual:not(.free) {
+  color: var(--muted);
+}
+.price-actual.free {
+  color: var(--purple);
+}
+.price-note {
+  display: block;
+  font-size: 11.5px;
+  color: var(--muted);
+  font-weight: 500;
+  margin-top: 1px;
+}
+
+/* Stepper */
+/* Figma Frame 1736: separate square buttons (~25px, pale grey-blue fill,
+   ~6px corners) with the quantity between them — not a pill. */
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  padding: 0;
+  flex: none;
+}
+.stepper button {
+  width: 25px;
+  height: 25px;
+  min-height: 25px;
+  border-radius: 6px;
+  border: 0;
+  background: #e8edf5;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+.stepper button:hover:not(:disabled) {
+  background: #dde5f0;
+}
+.stepper button:disabled {
+  color: var(--muted-2);
+  cursor: not-allowed;
+  background: #eef1f6;
+}
+.stepper .qty {
+  min-width: 24px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 17px;
+}
+.stepper.small {
+  padding: 0;
+  gap: 5px;
+}
+.stepper.small button {
+  width: 28px;
+  height: 28px;
+  min-height: 28px;
+  font-size: 16px;
+  background: #fff;
+  border: 1px solid var(--line-soft);
+  border-radius: 6px;
+}
+.stepper.small .qty {
+  min-width: 20px;
+  font-size: 17px;
+}
+
+/* Next button */
+.next-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 32px;
+}
+.next-btn {
+  min-height: 40px;
+  min-width: 260px;
+  justify-content: center;
+  padding: 10px 24px;
+  border-radius: 8px;
+  border: 1.5px solid var(--purple);
+  background: #fff;
+  color: var(--purple);
+  font-weight: 700;
+  font-size: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: none;
+}
+.next-btn:hover {
+  background: var(--purple-soft);
+}
+
+/* ---------- Plan cards ---------- */
+.plan-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.plan-card {
+  position: relative;
+  width: 100%;
+  text-align: left;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px;
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  box-shadow: var(--shadow);
+  min-height: 44px;
+}
+.plan-card.is-selected {
+  border-width: 2px;
+  border-color: var(--purple);
+  box-shadow: none;
+  background: #fbfaff;
+}
+.plan-radio {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid var(--muted-2);
+  flex: none;
+  margin-top: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+}
+.plan-card.is-selected .plan-radio {
+  border-color: var(--purple);
+}
+.plan-card.is-selected .plan-radio::after {
+  content: "";
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--purple);
+}
+.plan-main {
+  flex: 1;
+  min-width: 0;
+}
+.plan-name {
+  font-size: 15.5px;
+  font-weight: 800;
+  margin: 0 0 4px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.plan-tag {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: var(--purple);
+  color: #fff;
+  border-radius: 999px;
+  padding: 3px 8px;
+}
+.plan-desc {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 0;
+  line-height: 1.5;
+}

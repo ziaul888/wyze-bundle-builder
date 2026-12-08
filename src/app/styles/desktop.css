@@ -1,0 +1,332 @@
+/* Desktop: Frame 1735 two-column layout (min-width 1200px).
+   Overrides the Frame 1736 base above. */
+/* ---------- Desktop: Frame 1735 two-column ---------- */
+/* At desktop widths the layout switches to Frame 1735: the builder on
+   the left and the review panel in a sticky right-hand column, with
+   horizontal product cards (photo left) in a 2-up grid and stacked
+   prices. Below 1200px the Frame 1736 stacked layout owns the page
+   (tablet 3-column cards, mobile 2 then 1). */
+@media (min-width: 1200px) {
+  /* Frame 1735: the pale-blue panel is #EDF4FF (live was #E9EFFA). */
+  :root {
+    --panel: #edf4ff;
+  }
+  .page {
+    padding-top: 49px;
+  }
+  .layout {
+    grid-template-columns: minmax(0, 768px) 400px;
+    justify-content: center;
+    gap: 30px;
+  }
+  .review-col {
+    position: sticky;
+    top: 24px;
+  }
+  /* Frame 1735: the steps are one continuous white panel — no gaps
+     between rows, a single shared divider under each row. */
+  .builder-col {
+    gap: 0;
+  }
+  /* Frame 1735 (re-checked 2026-12-07, full audit): the row dividers
+     are LIGHT grey, not dark — the dark #3B3B3B sample was Frame 1736. */
+  .step:not(.is-open) {
+    border-top: 0;
+    border-bottom: 1px solid #ced6de;
+  }
+  /* Frame 1735 (full audit): a collapsed row is a 28px kicker strip,
+     a divider, then a ~66px title row (~94px total). The kicker/title
+     divider is collapsed-only — the open header has none. */
+  .step:not(.is-open) .step-head-top {
+    margin-bottom: 0;
+    padding: 6px 0;
+    border-bottom: 1px solid #ced6de;
+  }
+  .step:not(.is-open) .step-head-row {
+    padding: 18px 0 20px;
+  }
+  /* Frame 1735: no "N selected" count on collapsed headers (the count
+     stays on the open header, as the brief requires it). */
+  .step:not(.is-open) .selected-count {
+    display: none;
+  }
+  /* Frame 1735 (re-checked 2026-12-07): the WHOLE open step — header,
+     cards and Next-button area — sits on one pale-blue background; the
+     header is the same pale blue as the body, separated only by a
+     light hairline. */
+  .step.is-open {
+    background: var(--panel);
+    border-radius: 0;
+    padding: 0 18px 18px;
+    border-bottom: 1px solid #ced6de;
+  }
+  .step.is-open .step-head {
+    background: var(--panel);
+    border-bottom: 1px solid var(--line);
+  }
+  /* Frame 1735 (full audit): step titles are ~22px in Figma (expanded
+     and collapsed), not 28px. */
+  .step-title {
+    font-size: 22px;
+    font-weight: 700;
+  }
+  /* Frame 1735: 2-up card grid, with a lone odd card centred below. */
+  .card-grid,
+  .card-grid.cols-3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .card-grid > .card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc((100% - 18px) / 2);
+  }
+  /* Frame 1735 (re-checked 2026-12-07): unselected cards have no
+     visible border on the pale-blue open-step body (white card on pale
+     blue); selected cards keep the 2px purple border — the
+     .card.is-selected rule still wins on specificity. */
+  .card {
+    border-color: transparent;
+    box-shadow: none;
+  }
+  /* Frame 1735: horizontal card — photo left, title/description right.
+     The info column stretches so the stepper+price row (now inside it,
+     under the variant pills) sits at the card's bottom. */
+  .card-top {
+    flex-direction: row;
+    align-items: stretch;
+    gap: 14px;
+    flex: 1;
+  }
+  .card-media {
+    width: 108px;
+    height: 137px;
+    /* Image section centred vertically in the card (user: "image section
+       placement center hobe"); the info column still stretches for the
+       foot pinning, so only the media is centred. */
+    align-self: center;
+  }
+  /* Card-height pass (2026-12-07): tighten the card stack so the desktop
+     cards land in Figma 1735's 154-172px range. */
+  .card {
+    padding: 8px;
+    min-height: 154px;
+  }
+  /* Selected cards carry a 2px purple border (vs 1px unselected), which
+     adds 2px to the outer height; 1px less padding keeps their outer
+     height at Figma's 159px. */
+  .card.is-selected {
+    padding: 7px;
+  }
+  .variants {
+    gap: 4px;
+    margin: 0;
+  }
+  .variant-btn {
+    font-size: 12px;
+    padding: 2px 6px 2px 3px;
+    gap: 4px;
+  }
+  .variant-thumb {
+    width: 20px;
+  }
+  .card-title {
+    font-size: 18px;
+    margin-bottom: 0;
+  }
+  .card-desc {
+    line-height: 1.3;
+  }
+  .card-foot {
+    padding-top: 0;
+  }
+  /* Frame 1735: prices STACKED at the bottom-right — red strike above,
+     current price below. */
+  .price-compare,
+  .price-actual {
+    display: block;
+    font-size: 18px;
+    margin-right: 0;
+  }
+  /* Frame 1735 (re-checked 2026-12-07): card steppers are ~20-22px
+     squares, not 28px. Review-panel steppers stay 28px — their own
+     .stepper.small rule wins on specificity. */
+  .stepper button {
+    width: 22px;
+    height: 22px;
+    min-height: 22px;
+  }
+  .stepper .qty {
+    font-size: 15px;
+  }
+  /* Frame 1735 (re-checked 2026-12-07): Next is ~240px wide x ~38px
+     tall on Step 1; longer labels grow the button (Figma shows no
+     Steps 2-3 button to compare). line-height 1 keeps the 16px label
+     from inflating the button past 38px (body line-height is 1.45). */
+  .next-btn {
+    min-height: 38px;
+    min-width: 240px;
+    padding: 10px 12px;
+    line-height: 1;
+  }
+  /* Frame 1735 (full audit): no "each" note under single prices, and
+     the chevron is ~10x7px, not 12x8. */
+  .price-note {
+    display: none;
+  }
+  .chevron,
+  .chevron svg {
+    width: 10px;
+    height: 7px;
+  }
+  /* Frame 1735: the review panel is a single column, and the 30-day
+     returns text block is 1736-only, so it is hidden here. */
+  .review-grid {
+    grid-template-columns: 1fr;
+  }
+  .returns-block {
+    display: none;
+  }
+  /* Frame 1735 (full audit): the rosette (~76px) sits LEFT in the same
+     row as the finance pill (right); totals, savings and checkout stack
+     below on their own rows. */
+  .review-right {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .guarantee {
+    flex: none;
+    justify-content: flex-start;
+  }
+  .finance-row {
+    flex: 1;
+    margin-top: 0;
+  }
+  .total-row,
+  .savings,
+  .checkout-btn,
+  .save-link,
+  .confirm-msg {
+    flex-basis: 100%;
+  }
+  .guarantee-badge {
+    width: auto;
+  }
+  .rosette,
+  .rosette svg {
+    width: 101px;
+    height: 101px;
+  }
+  /* Frame 1735 (re-checked 2026-12-07): the guarantee text lives
+     INSIDE the seal; the separate caption below it is the 1736
+     treatment, so it is visually hidden here (kept for screen readers). */
+  .rosette-caption {
+    display: block;
+  }
+  .guarantee-badge strong {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  /* Frame 1735 (full audit): review title ~22px (not 28px). */
+  .review-title {
+    font-size: 22px;
+    font-weight: 800;
+  }
+  /* Frame 1735 (full audit): review thumbnails 40px (not 52px),
+     line names ~14px regular (not 16px bold), plan line ~15px. */
+  .line-thumb {
+    width: 40px;
+    height: 40px;
+  }
+  .line-thumb svg {
+    width: 34px;
+    height: 26px;
+  }
+  .line-name {
+    font-size: 14px;
+    font-weight: 400;
+  }
+  .line-name.plan-line {
+    font-size: 15px;
+  }
+  .line-compare {
+    font-size: 14px;
+  }
+  .line-actual {
+    font-size: 15px;
+  }
+  /* Frame 1735 (re-checked 2026-12-07): review line prices are
+     STACKED — strike above current, right-aligned (not inline).
+     Shipping keeps its own row (untouched). */
+  .line-price {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+  }
+  .line-price .line-compare,
+  .line-price .line-actual {
+    display: block;
+    margin-right: 0;
+  }
+  /* Frame 1735 (full audit): review-panel steppers are ~20px (not 28px). */
+  .stepper.small button {
+    width: 20px;
+    height: 20px;
+    min-height: 20px;
+  }
+  .stepper.small .qty {
+    font-size: 14px;
+    min-width: 16px;
+  }
+  /* Frame 1735 (full audit): shipping name ~14px regular, and the
+     shipping price is STACKED (strike above FREE), not one line. */
+  .ship-name {
+    font-size: 14px;
+    font-weight: 400;
+  }
+  .ship-price {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+  }
+  .ship-price .line-compare {
+    display: block;
+    margin-right: 0;
+    font-size: 13px;
+  }
+  .ship-free {
+    display: block;
+    font-size: 13px;
+  }
+  /* Frame 1735 (full audit): totals ~19px strike / ~26px actual. */
+  .total-compare {
+    font-size: 19px;
+  }
+  .total-actual {
+    font-size: 26px;
+  }
+  /* Frame 1735 (full audit): savings ~13px medium so it stays on one
+     line in the 400px review column (14px wrapped to two lines). */
+  .savings {
+    font-size: 13px;
+    font-weight: 500;
+  }
+  .checkout-btn {
+    min-height: 47px;
+    height: 47px;
+    font-size: 16px;
+    background: #4e2fd2;
+    box-shadow: none;
+  }
+  /* Frame 1735 (full audit): finance pill ~113x20px, ~11px text
+     (tighter padding + line-height 1.2 — 8px side padding made it 123px). */
+  .finance-pill {
+    font-size: 11px;
+    padding: 3px;
+    line-height: 1.2;
+  }
+}

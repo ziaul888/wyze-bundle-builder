@@ -1,0 +1,107 @@
+/* Learn More modal. */
+/* ---------- Modal ---------- */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(16, 24, 40, 0.55);
+  z-index: 60;
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0;
+}
+.modal-backdrop.open {
+  display: flex;
+}
+.modal {
+  background: #fff;
+  width: 100%;
+  max-width: 520px;
+  max-height: 88vh;
+  overflow: auto;
+  border-radius: 20px 20px 0 0;
+  padding: 22px 22px 26px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
+}
+@media (min-width: 640px) {
+  .modal-backdrop {
+    align-items: center;
+    padding: 20px;
+  }
+  .modal {
+    border-radius: 20px;
+  }
+}
+.modal-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+.modal-media {
+  width: 110px;
+  height: 92px;
+  flex: none;
+  border-radius: 12px;
+  background: #f2f5f9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.modal-media svg {
+  width: 100px;
+  height: 76px;
+}
+.modal-title {
+  font-size: 19px;
+  font-weight: 900;
+  margin: 2px 0 6px;
+  line-height: 1.2;
+}
+.modal-desc {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.6;
+  margin: 0;
+}
+.modal-close {
+  margin-left: auto;
+  width: 40px;
+  height: 40px;
+  min-height: 40px;
+  flex: none;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: #fff;
+  font-size: 18px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink-2);
+}
+.modal-more {
+  font-size: 14px;
+  color: var(--ink-2);
+  line-height: 1.65;
+  margin: 16px 0 0;
+}
+.modal-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line-soft);
+  flex-wrap: wrap;
+}
+.modal-done {
+  min-height: 44px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  border: 0;
+  background: var(--purple);
+  color: #fff;
+  font-weight: 700;
+}

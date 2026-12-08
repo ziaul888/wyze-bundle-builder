@@ -1,0 +1,130 @@
+/* Responsive breakpoints below desktop, plus reduced-motion. */
+/* ---------- Responsive ---------- */
+@media (max-width: 1199px) {
+  .card-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media (max-width: 860px) {
+  .page {
+    padding: 20px 14px 44px;
+  }
+}
+/* Tablet ends here: below 768px the "Let's get started!" title appears
+   and the review panel's inner two columns collapse to one. */
+@media (max-width: 767px) {
+  .mobile-title {
+    display: block;
+    font-size: 30px;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    text-align: center;
+    margin: 6px 0 18px;
+  }
+  .review-grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 640px) {
+  .card-grid,
+  .card-grid.cols-3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  /* A lone odd card in a 2-up grid is centred at half width. */
+  .card-grid > .card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc((100% - 18px) / 2);
+  }
+}
+@media (max-width: 560px) {
+  .card-grid {
+    grid-template-columns: 1fr;
+  }
+  .card-grid.cols-3 {
+    grid-template-columns: 1fr;
+  }
+  /* The lone-card centring above does not apply to a 1-column grid. */
+  .card-grid > .card:last-child:nth-child(odd) {
+    grid-column: auto;
+    justify-self: auto;
+    width: auto;
+  }
+  .step {
+    padding: 0;
+  }
+  .step.is-open {
+    padding: 15px 13px;
+  }
+  /* The kicker divider under the band exists in the mobile frame only. */
+  .step-head-top {
+    margin: 0 0 8px;
+    padding: 6px 0;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .step.is-open .step-head-top {
+    margin: 0 -13px 8px;
+    padding: 6px 13px;
+  }
+  .step-head[aria-expanded="true"] {
+    margin: 0 -13px;
+    padding: 0 13px;
+  }
+  .step-title {
+    font-size: 20px;
+  }
+  .step-head[aria-expanded="true"] .step-title {
+    font-size: 22px;
+  }
+  .selected-count {
+    font-size: 12px;
+  }
+  .card-top {
+    gap: 12px;
+  }
+  .card-media {
+    width: 100%;
+    height: 100px;
+  }
+  .guarantee {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .guarantee-badge {
+    width: auto;
+  }
+  .total-actual {
+    font-size: 24px;
+  }
+  .line-item {
+    gap: 9px;
+  }
+  .line-price {
+    min-width: 56px;
+  }
+  .line-thumb {
+    width: 40px;
+    height: 40px;
+  }
+  .line-name {
+    font-size: 14.5px;
+  }
+  .line-actual {
+    font-size: 15px;
+  }
+  .line-compare {
+    font-size: 13px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .chevron {
+    transition: none;
+  }
+  .card {
+    transition: none;
+  }
+}

@@ -1,0 +1,225 @@
+/* Base: variables, reset, page layout, and the accordion steps.
+   Frame 1736 (stacked) is the base; desktop Frame 1735 overrides live in
+   desktop.css. */
+/* Styles ported from the delivered interactive prototype (single-file build),
+   reorganised as a stylesheet. Same tokens, layout and breakpoints. */
+:root {
+  --bg: #ffffff;
+  --panel: #e9effa;
+  --panel-2: #e3ebf8;
+  --card: #ffffff;
+  --ink: #101828;
+  --ink-2: #1d2939;
+  --muted: #667085;
+  --muted-2: #98a2b3;
+  --line: #d7dee9;
+  --line-soft: #e4e9f2;
+  /* Collapsed-step dividers in Frame 1736, sampled #3B3B3B at 200% zoom. */
+  --divider-dark: #3b3b3b;
+  --purple: #5b34f2;
+  --purple-dark: #4a26d6;
+  --purple-soft: #efeaff;
+  --purple-border: #5b34f2;
+  --red: #d92d20;
+  --green: #067647;
+  --green-soft: #ecfdf3;
+  --blue-link: #175cd3;
+  --radius: 16px;
+  --shadow: 0 1px 2px rgba(16, 24, 40, 0.05), 0 1px 3px rgba(16, 24, 40, 0.06);
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  font-size: 15px;
+  line-height: 1.45;
+}
+button {
+  font: inherit;
+  cursor: pointer;
+}
+button:focus-visible,
+a:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid rgba(91, 52, 242, 0.45);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+.page {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 32px 40px 56px;
+}
+.mobile-title {
+  display: none;
+}
+
+/* ---------- Layout ---------- */
+/* Base layout is Frame 1736 (stacked): steps on top, the review panel
+   full-width below. At desktop widths (min-width: 1200px) the layout
+   switches to Frame 1735 two-column — see the desktop block below.
+   Content uses almost the full 1440px width. */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+.builder-col {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  min-width: 0;
+  background: #fff;
+  border-radius: 14px;
+  overflow: hidden;
+}
+.review-col {
+  min-width: 0;
+}
+
+/* ---------- Steps ---------- */
+/* Figma Frame 1736: collapsed steps are flat white rows separated by
+   hairline dividers; only the expanded step sits on a pale-blue strip
+   (its own rounded panel). No shadows. */
+.step {
+  background: transparent;
+  border-radius: 0;
+  padding: 0;
+  box-shadow: none;
+}
+.step.is-open {
+  background: var(--panel);
+  border-radius: 14px;
+  padding: 18px;
+}
+/* Frame 1736: each collapsed step row has its own dark top and bottom
+   lines, with ~30px of white space between rows (sampled at 200%). */
+.step:not(.is-open) {
+  border-top: 1px solid var(--divider-dark);
+  border-bottom: 1px solid var(--divider-dark);
+}
+.step-head {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  text-align: left;
+  background: none;
+  border: 0;
+  padding: 0;
+  min-height: 44px;
+  color: var(--ink);
+}
+/* The kicker sits in its own band above the title — no divider
+   between kicker and title in Frame 1736. In the open step the band
+   bleeds to the strip's edges. */
+.step-head-top {
+  padding: 6px 0 0;
+  margin: 0 0 8px;
+}
+.step.is-open .step-head-top {
+  margin: 0 -18px 8px;
+  padding: 6px 18px 0;
+}
+.step-head-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 2px 0 8px;
+}
+.step-head-main {
+  flex: 1;
+  min-width: 0;
+}
+.step-kicker {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  text-transform: uppercase;
+  margin-bottom: 3px;
+}
+.step-title-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.step-icon {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  color: var(--ink-2);
+  display: inline-flex;
+}
+.step-icon svg {
+  width: 24px;
+  height: 24px;
+}
+.step-title {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+.step-head-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+.selected-count {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--purple);
+  white-space: nowrap;
+}
+.chevron {
+  width: 12px;
+  height: 8px;
+  color: var(--purple);
+  display: inline-flex;
+  transition: transform 0.18s ease;
+}
+.chevron svg {
+  width: 12px;
+  height: 8px;
+}
+.step-head[aria-expanded="true"] .chevron {
+  transform: rotate(180deg);
+}
+/* No divider below the expanded header in Frame 1736 — the pale strip
+   runs straight from the header to the cards (sampled at 200%). */
+.step-head[aria-expanded="true"] {
+  margin: 0 -18px;
+  padding: 0 18px;
+}
+.step-body {
+  margin: 14px 0 0;
+}
+.step-body[hidden] {
+  display: none;
+}
+
+/* Frame 1736: all 5 camera cards in one row, vertical cards. Steps 3-4
+   (3 products each) use 3 columns. Below desktop the grid drops to 3,
+   then 2, then 1 column (see the responsive rules below); at desktop
+   widths the Frame 1735 2-up grid takes over instead, so the 5-in-a-row
+   never renders at any width — it is the 1736 frame's grid, kept as the base. */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 18px;
+}
+.card-grid.cols-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
