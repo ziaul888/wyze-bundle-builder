@@ -304,6 +304,8 @@
   align-items: flex-start;
   box-shadow: var(--shadow);
   min-height: 44px;
+  /* Not a <button> (it holds a Learn More button), so set the pointer here. */
+  cursor: pointer;
 }
 .plan-card.is-selected {
   border-width: 2px;

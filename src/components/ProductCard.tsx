@@ -1,50 +1,9 @@
-import { money, productTotal, qtyKey, variantCount, type Product } from '../data'
+import { productTotal, qtyKey, variantCount, type Product } from '../data'
 import { ProductPhoto, VariantThumb } from './Illustration'
+import { PriceBlock } from './PriceBlock'
 import { Stepper } from './Stepper'
 
-export function PriceBlock({
-  price,
-  compare,
-  perMonth = false,
-  priceNote = '',
-  alignLeft = false,
-}: {
-  price: number
-  compare: number | null
-  perMonth?: boolean
-  priceNote?: string
-  alignLeft?: boolean
-}) {
-  const suffix = perMonth ? '/mo' : ''
-  return (
-    <div className="price-block" style={alignLeft ? { textAlign: 'left' } : undefined}>
-      {compare != null && (
-        <span className="price-compare">
-          {money(compare)}
-          {suffix}
-        </span>
-      )}
-      {price === 0 && compare != null ? (
-        <span className="price-actual free">FREE</span>
-      ) : (
-        <span className="price-actual">
-          {money(price)}
-          {suffix}
-        </span>
-      )}
-      {priceNote && <span className="price-note">{priceNote}</span>}
-    </div>
-  )
-}
-
-export function ProductCard({
-  product,
-  qty,
-  variant,
-  onQty,
-  onVariant,
-  onLearnMore,
-}: {
+export interface ProductCardProps {
   product: Product
   /** Quantities per (product, variant) line — the whole record, so the card
    * can show each variant's own count and the stepper can bind to the
@@ -54,7 +13,16 @@ export function ProductCard({
   onQty: (key: string, next: number) => void
   onVariant: (id: string, value: string) => void
   onLearnMore: (id: string) => void
-}) {
+}
+
+export function ProductCard({
+  product,
+  qty,
+  variant,
+  onQty,
+  onVariant,
+  onLearnMore,
+}: ProductCardProps) {
   const hasVariants = product.variants.length > 0
   const selectedVariant = hasVariants ? variant : null
   // The stepper shows and edits the selected variant's count only.

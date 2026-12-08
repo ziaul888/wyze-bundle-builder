@@ -52,6 +52,10 @@
   width: 100px;
   height: 76px;
 }
+.modal-main {
+  flex: 1;
+  min-width: 0;
+}
 .modal-title {
   font-size: 19px;
   font-weight: 900;
@@ -104,4 +108,9 @@
   background: var(--purple);
   color: #fff;
   font-weight: 700;
+}
+.modal-plan-note {
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 600;
 }

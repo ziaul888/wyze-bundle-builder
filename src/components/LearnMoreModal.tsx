@@ -1,13 +1,22 @@
 import { useEffect, useRef } from 'react'
 import { planById, productById, qtyKey, variantCount, type Plan, type Product } from '../data'
 import { Illustration, ProductPhoto } from './Illustration'
-import { PriceBlock } from './ProductCard'
+import { PriceBlock } from './PriceBlock'
 import { Stepper } from './Stepper'
 
 export type ModalTarget =
   | { kind: 'product'; id: string }
   | { kind: 'plan'; id: string }
   | null
+
+export interface LearnMoreModalProps {
+  target: ModalTarget
+  qty: Record<string, number>
+  variantSel: Record<string, string>
+  planId: string
+  onQty: (id: string, next: number) => void
+  onClose: () => void
+}
 
 export function LearnMoreModal({
   target,
@@ -16,14 +25,7 @@ export function LearnMoreModal({
   planId,
   onQty,
   onClose,
-}: {
-  target: ModalTarget
-  qty: Record<string, number>
-  variantSel: Record<string, string>
-  planId: string
-  onQty: (id: string, next: number) => void
-  onClose: () => void
-}) {
+}: LearnMoreModalProps) {
   const closeRef = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
@@ -42,11 +44,12 @@ export function LearnMoreModal({
 
   if (!target) return null
 
-  const item: Product | Plan | undefined =
-    target.kind === 'product' ? productById(target.id) : planById(target.id)
+  // Look each kind up separately so `product` / `plan` narrow without a cast.
+  const product = target.kind === 'product' ? productById(target.id) : undefined
+  const plan = target.kind === 'plan' ? planById(target.id) : undefined
+  const item: Product | Plan | undefined = product ?? plan
   if (!item) return null
   const isPlan = target.kind === 'plan'
-  const product = isPlan ? null : (item as Product)
   // The modal stepper edits the selected variant's count, like the card's.
   const modalVariant =
     product && product.variants.length > 0
@@ -69,7 +72,7 @@ export function LearnMoreModal({
               <ProductPhoto product={product} variant={variantSel[product.id]} />
             )}
           </div>
-          <div style={{ flex: 1, minWidth: 0 }}>
+          <div className="modal-main">
             <h3 className="modal-title" id="modalTitle">
               {item.name}
             </h3>
@@ -102,7 +105,7 @@ export function LearnMoreModal({
               onChange={onQty}
             />
           ) : (
-            <span style={{ fontSize: 13, color: 'var(--muted)', fontWeight: 600 }}>
+            <span className="modal-plan-note">
               {planId === item.id
                 ? 'This is your current plan.'
                 : 'Select it in Step 2 to switch.'}

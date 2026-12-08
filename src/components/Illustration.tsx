@@ -9,13 +9,12 @@ import { variantColor } from '../data'
  * the plan shield. The drawings stay consistent between cards and review
  * lines.
  */
-export function Illustration({
-  type,
-  variant = 'White',
-}: {
+export interface IllustrationProps {
   type: ProductType
   variant?: string
-}) {
+}
+
+export function Illustration({ type, variant = 'White' }: IllustrationProps) {
   const body = variantColor(variant)
   const lens = '#111827'
   const hi = '#7dd3fc'
@@ -92,13 +91,12 @@ const PHOTOS: Record<string, string> = {
   'solar-panel': '/products/solar-panel.webp',
 }
 
-export function ProductPhoto({
-  product,
-  variant = 'White',
-}: {
+export interface ProductPhotoProps {
   product: Product
   variant?: string
-}) {
+}
+
+export function ProductPhoto({ product, variant = 'White' }: ProductPhotoProps) {
   const [failed, setFailed] = useState(false)
   const src = PHOTOS[product.id]
   if (failed || !src) return <Illustration type={product.type} variant={variant} />
@@ -123,20 +121,23 @@ const VARIANT_PHOTOS: Record<string, string> = {
   'battery-cam-pro|Black': '/products/variants/battery-cam-pro-black.jpg',
 }
 
-export function VariantThumb({
-  product,
-  variant,
-}: {
+export interface VariantThumbProps {
   product: Product
   variant: string
-}) {
+}
+
+export function VariantThumb({ product, variant }: VariantThumbProps) {
   const [failed, setFailed] = useState(false)
   const src = VARIANT_PHOTOS[`${product.id}|${variant}`]
   if (failed || !src) return <Illustration type={product.type} variant={variant} />
   return <img src={src} alt="" aria-hidden="true" loading="lazy" onError={() => setFailed(true)} />
 }
 
-export function StepIcon({ name }: { name: 'camera' | 'shield' | 'sensor' | 'grid' }) {
+export interface StepIconProps {
+  name: 'camera' | 'shield' | 'sensor' | 'grid'
+}
+
+export function StepIcon({ name }: StepIconProps) {
   let p = ''
   if (name === 'camera')
     p = '<rect x="3" y="7" width="18" height="13" rx="3"/><circle cx="12" cy="13.5" r="3.6"/><path d="M8.5 7l1.6-2.5h3.8L15.5 7"/>'
@@ -157,5 +158,22 @@ export function StepIcon({ name }: { name: 'camera' | 'shield' | 'sensor' | 'gri
       aria-hidden="true"
       dangerouslySetInnerHTML={{ __html: p }}
     />
+  )
+}
+
+/** The checkmark used in the review panel's confirmation messages. */
+export function CheckIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M20 6L9 17l-5-5" />
+    </svg>
   )
 }

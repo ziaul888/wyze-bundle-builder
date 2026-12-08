@@ -95,13 +95,14 @@ wyze-bundle-builder/
     │   ├── globals.css     # style entry point — imports styles/ in cascade order
     │   └── styles/         # one file per area (base, cards, review,
     │                       # modal, desktop, responsive)
-    ├── App.tsx             # builder state, accordion, modal wiring
+    ├── App.tsx             # page shell: accordion + review panel + modal
     ├── data.json           # catalogue: products, plans, steps, defaults
     ├── data.ts             # types + per-variant quantity helpers
+    ├── hooks/useBundle.ts  # bundle state: qty, variants, plan, totals, save
     ├── lib/totals.ts       # live-totals calculation
     ├── lib/storage.ts      # localStorage save / load
-    └── components/         # ProductCard, PlanCard, Stepper, ReviewPanel,
-                            # LearnMoreModal, Illustration
+    └── components/         # ProductCard, PlanCard, PriceBlock, Stepper,
+                            # ReviewPanel, LearnMoreModal, Illustration
 ```
 
 ## Verification

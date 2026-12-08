@@ -1,8 +1,26 @@
-import { useRef } from 'react'
 import { money, PRODUCTS, planById, productLines, SHIPPING_COMPARE } from '../data'
 import type { Totals } from '../lib/totals'
-import { Illustration, ProductPhoto } from './Illustration'
+import { CheckIcon, Illustration, ProductPhoto } from './Illustration'
 import { Stepper } from './Stepper'
+
+export interface ReviewPanelProps {
+  qty: Record<string, number>
+  planId: string
+  totals: Totals
+  onQty: (id: string, next: number) => void
+  onCheckout: () => void
+  onSave: () => void
+  checkoutMsg: boolean
+  saveMsg: boolean
+  saveFailed: boolean
+}
+
+/** Review lines are grouped in this order, top to bottom. */
+const GROUPS: Array<'Cameras' | 'Sensors' | 'Accessories'> = [
+  'Cameras',
+  'Sensors',
+  'Accessories',
+]
 
 export function ReviewPanel({
   qty,
@@ -14,28 +32,12 @@ export function ReviewPanel({
   checkoutMsg,
   saveMsg,
   saveFailed,
-}: {
-  qty: Record<string, number>
-  planId: string
-  totals: Totals
-  onQty: (id: string, next: number) => void
-  onCheckout: () => void
-  onSave: () => void
-  checkoutMsg: boolean
-  saveMsg: boolean
-  saveFailed: boolean
-}) {
-  const panelRef = useRef<HTMLElement>(null)
-  const groups: Array<'Cameras' | 'Sensors' | 'Accessories'> = [
-    'Cameras',
-    'Sensors',
-    'Accessories',
-  ]
+}: ReviewPanelProps) {
   const plan = planById(planId)
 
   return (
     <aside className="review-col" aria-label="Review your security system">
-      <section className="review" ref={panelRef}>
+      <section className="review">
         <div className="review-grid">
           <div className="review-left">
             <p className="review-kicker">Review</p>
@@ -45,7 +47,7 @@ export function ReviewPanel({
             </p>
 
             <div>
-              {groups.map((group) => {
+              {GROUPS.map((group) => {
                 // One line per variant with a count above zero — switching
                 // the card to another variant never removes a line.
                 const lines = PRODUCTS.filter((p) => p.group === group).flatMap(
@@ -248,16 +250,7 @@ export function ReviewPanel({
             </button>
             {checkoutMsg && (
               <div className="confirm-msg checkout show" role="status">
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <path d="M20 6L9 17l-5-5" />
-                </svg>
+                <CheckIcon />
                 <span>Thanks! This is a prototype checkout &mdash; no order was placed.</span>
               </div>
             )}
@@ -266,16 +259,7 @@ export function ReviewPanel({
             </button>
             {saveMsg && (
               <div className="confirm-msg saved show" role="status">
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <path d="M20 6L9 17l-5-5" />
-                </svg>
+                <CheckIcon />
                 <span>
                   Your system has been saved for later. You can pick up right where you left off.
                 </span>

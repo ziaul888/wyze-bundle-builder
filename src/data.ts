@@ -108,6 +108,12 @@ export const SHIPPING_COMPARE = raw.shippingCompare as number
 export const BASE_TOTAL = 209.87
 export const BASE_FINANCE = 19.19
 
+/** Largest quantity a stepper allows for one (product, variant) line. */
+export const MAX_QTY = 99
+
+/** The "No plan" plan id — Step 2 counts it as 0 selected, not 1. */
+export const NO_PLAN_ID = 'none'
+
 /**
  * The quantity-record key for one (product, variant) line. Products without
  * variants use just their product id, so the doorbell's key is
